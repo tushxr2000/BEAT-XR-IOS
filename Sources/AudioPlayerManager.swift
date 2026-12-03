@@ -99,7 +99,11 @@ final class AudioPlayerManager: ObservableObject {
                 return
             }
 
-            let item = AVPlayerItem(url: finalURL)
+            let asset = AVURLAsset(
+                url: finalURL,
+                options: [AVURLAssetHTTPUserAgentKey: "BEAT-XR-iOS/1.1"]
+            )
+            let item = AVPlayerItem(asset: asset)
             if self.player == nil {
                 self.player = AVPlayer(playerItem: item)
             } else {
@@ -108,14 +112,13 @@ final class AudioPlayerManager: ObservableObject {
 
             self.installObservers(for: item)
             self.player?.play()
-            self.isPlaying = true
             self.updateNowPlaying()
         }
     }
 
     private func installObservers(for item: AVPlayerItem) {
         guard let player = player else { return }
-        let interval = CMTime(seconds: 0.5, preferredTimescale: 600)
+        let interval = CMTime(seconds: 0.4, preferredTimescale: 600)
         timeObserver = player.addPeriodicTimeObserver(forInterval: interval, queue: .main) { [weak self] time in
             Task { @MainActor in
                 guard let self = self, let p = self.player else { return }
