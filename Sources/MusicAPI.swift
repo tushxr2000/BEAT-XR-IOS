@@ -138,7 +138,7 @@ actor MusicAPI {
             let archive = await searchArchive(query: clean, limit: 8)
             full.append(contentsOf: archive)
         }
-        let previews = dedupe(await deezerTask + await itunesTask)
+        let previews = dedupe((await deezerTask) + (await itunesTask))
         let radio = await radioTask
 
         return SearchResults(
