@@ -1,9 +1,40 @@
 {
-  "enabled": true,
-  "badge": "AD",
-  "title": "Wireless Bass Headphones • Special Offer",
-  "subtitle": "Tap to check top audio gear & music deals",
-  "ctaText": "View",
-  "imageURL": "",
-  "targetURL": "https://www.amazon.com/s?k=wireless+over+ear+headphones"
+  "rotationIntervalSec": 18,
+  "sponsorContactURL": "mailto:tushxr0001@gmail.com?subject=BEAT-XR%20Banner%20Ad%20Inquiry",
+  "sponsorPitchTitle": "Advertise on BEAT-XR",
+  "sponsorPitchBody": "Reach music listeners every day with a pinned top banner across Home, Search, and Library. Includes custom headline, artwork, direct link, and UTM click tracking.",
+  "campaigns": [
+    {
+      "id": "affiliate_headphones_01",
+      "enabled": true,
+      "dismissible": true,
+      "badge": "AD",
+      "title": "Studio Bass Wireless Headphones",
+      "subtitle": "Upgrade your sound • Tap to view deals",
+      "ctaText": "Shop",
+      "imageURL": "",
+      "targetURL": "https://www.amazon.com/s?k=wireless+over+ear+headphones",
+      "startDate": "2026-01-01",
+      "endDate": "2028-12-31",
+      "appendUTM": true,
+      "impressionPixelURL": "",
+      "clickWebhookURL": ""
+    }
+  ],
+  "houseAd": {
+    "id": "beatxr_house_sponsor",
+    "enabled": true,
+    "dismissible": false,
+    "badge": "SPONSOR",
+    "title": "Promote Your Song or Brand Here",
+    "subtitle": "Feature your track or business at the top of BEAT-XR",
+    "ctaText": "Advertise",
+    "imageURL": "",
+    "targetURL": "mailto:tushxr0001@gmail.com?subject=BEAT-XR%20Banner%20Ad%20Inquiry",
+    "startDate": "2026-01-01",
+    "endDate": "2099-12-31",
+    "appendUTM": false,
+    "impressionPixelURL": "",
+    "clickWebhookURL": ""
+  }
 }
