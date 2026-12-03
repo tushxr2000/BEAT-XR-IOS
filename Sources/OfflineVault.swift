@@ -64,7 +64,7 @@ final class OfflineVault: ObservableObject {
 
         var req = URLRequest(url: resolvedURL)
         req.timeoutInterval = 45
-        req.setValue("BEAT-XR-iOS/1.0", forHTTPHeaderField: "User-Agent")
+        req.setValue("BEAT-XR-iOS/1.1", forHTTPHeaderField: "User-Agent")
 
         do {
             let (tmpURL, response) = try await URLSession.shared.download(for: req)
@@ -79,13 +79,13 @@ final class OfflineVault: ObservableObject {
             }
 
             let size = (try? tmpURL.resourceValues(forKeys: [.fileSizeKey]).fileSize) ?? 0
-            guard size > 4096 else {
+            guard size > 2048 else {
                 statusMessage = "Audio file was empty for \(track.title)."
                 return
             }
 
             let ext: String
-            if mime.contains("mp4") || mime.contains("m4a") || mime.contains("aac") {
+            if mime.contains("mp4") || mime.contains("m4a") || mime.contains("aac") || resolvedURL.pathExtension.lowercased() == "m4a" {
                 ext = "m4a"
             } else if mime.contains("ogg") || mime.contains("opus") {
                 ext = "ogg"
@@ -105,7 +105,7 @@ final class OfflineVault: ObservableObject {
             offlineTracks.removeAll { $0.id == track.id }
             offlineTracks.insert(track, at: 0)
             persist()
-            statusMessage = "Saved \(track.title) for offline playback."
+            statusMessage = "Saved \(track.title) to Offline Vault."
         } catch {
             statusMessage = "Download error: \(error.localizedDescription)"
         }

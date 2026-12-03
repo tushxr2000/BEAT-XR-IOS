@@ -20,7 +20,7 @@ struct Track: Identifiable, Codable, Hashable {
     let source: TrackSource
 
     var isDownloadable: Bool {
-        source == .audius || source == .archive
+        source != .radio
     }
 
     var isPreview: Bool {

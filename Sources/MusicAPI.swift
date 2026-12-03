@@ -69,8 +69,18 @@ actor MusicAPI {
                let root = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
                let preview = root["preview"] as? String,
                preview.hasPrefix("http"),
-               let fresh = URL(string: preview) {
-                return fresh
+               let fresh = URL(string: preview),
+               let verified = await probeStreamURL(fresh) {
+                return verified
+            }
+            if let stored = URL(string: track.streamURL),
+               let verifiedStored = await probeStreamURL(stored) {
+                return verifiedStored
+            }
+            let itunesBackup = await searchITunes(query: "\(track.title) \(track.artist)", limit: 1)
+            if let fallbackStr = itunesBackup.first?.streamURL,
+               let fallbackURL = URL(string: fallbackStr) {
+                return fallbackURL
             }
             return URL(string: track.streamURL)
 
@@ -83,7 +93,7 @@ actor MusicAPI {
         var req = URLRequest(url: url)
         req.httpMethod = "GET"
         req.timeoutInterval = 7
-        req.setValue("BEAT-XR-iOS/1.0", forHTTPHeaderField: "User-Agent")
+        req.setValue("BEAT-XR-iOS/1.1", forHTTPHeaderField: "User-Agent")
         req.setValue("bytes=0-1", forHTTPHeaderField: "Range")
 
         do {
@@ -129,8 +139,8 @@ actor MusicAPI {
         }
 
         async let audiusTask = searchAudius(query: clean, limit: 20)
-        async let deezerTask = searchDeezer(query: clean, limit: 18)
         async let itunesTask = searchITunes(query: clean, limit: 15)
+        async let deezerTask = searchDeezer(query: clean, limit: 18)
         async let radioTask = searchRadio(query: clean, limit: 8)
 
         var full = await audiusTask
@@ -138,7 +148,7 @@ actor MusicAPI {
             let archive = await searchArchive(query: clean, limit: 8)
             full.append(contentsOf: archive)
         }
-        let previews = dedupe((await deezerTask) + (await itunesTask))
+        let previews = dedupe((await itunesTask) + (await deezerTask))
         let radio = await radioTask
 
         return SearchResults(
@@ -376,7 +386,7 @@ actor MusicAPI {
     private func fetchData(url: URL, timeout: TimeInterval) async -> Data? {
         var req = URLRequest(url: url)
         req.timeoutInterval = timeout
-        req.setValue("BEAT-XR-iOS/1.0", forHTTPHeaderField: "User-Agent")
+        req.setValue("BEAT-XR-iOS/1.1", forHTTPHeaderField: "User-Agent")
         guard let (data, resp) = try? await URLSession.shared.data(for: req),
               let http = resp as? HTTPURLResponse,
               (200...299).contains(http.statusCode) else { return nil }
