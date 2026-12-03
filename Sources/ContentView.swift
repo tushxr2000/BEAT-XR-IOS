@@ -357,7 +357,7 @@ struct NowPlayingSheet: View {
 
     var body: some View {
         VStack(spacing: 22) {
-            Capsule().fill(.secondary.opacity(0.5)).frame(width: 42, height: 5).padding(.top, 10)
+            Capsule().fill(Color.secondary.opacity(0.5)).frame(width: 42, height: 5).padding(.top, 10)
 
             if let track = player.currentTrack {
                 ArtworkThumb(urlString: track.artworkURL, size: 260)
