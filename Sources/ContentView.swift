@@ -32,6 +32,8 @@ struct ContentView: View {
                     showIntro = true
                 }
 
+                TopAdBannerView()
+
                 ZStack(alignment: .bottom) {
                     TabView {
                         homeTab
